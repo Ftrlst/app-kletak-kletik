@@ -1,0 +1,6 @@
+{
+  "name": "Kletak-Kletik Snack",
+  "description": "Aplikasi web PWA digitalisasi UMKM snack tradisional Kletak-Kletik: katalog, pemesanan, pelacakan status, chat penjual-pelanggan, manajemen stok, dan akuntansi double-entry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
