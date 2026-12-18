@@ -77,6 +77,16 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
     const labels = sales.per_produk.map((p: any) => p.nama_produk);
     const values = sales.per_produk.map((p: any) => p.omzet);
 
+    const barPalette = [
+      '#2563EB',
+      '#7C3AED',
+      '#DB2777',
+      '#059669',
+      '#1E3A8A',
+      '#0EA5E9',
+      '#EC4899',
+    ];
+
     chartInstanceRef.current = new Chart(productChartRef.current, {
       type: 'bar',
       data: {
@@ -85,8 +95,8 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
           {
             label: 'Omzet Penjualan (Rp)',
             data: values,
-            backgroundColor: '#166534',
-            borderRadius: 6,
+            backgroundColor: labels.map((_: string, i: number) => barPalette[i % barPalette.length]),
+            borderRadius: 8,
           },
         ],
       },
@@ -97,8 +107,14 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
           legend: { display: false },
         },
         scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#334155', font: { size: 11 } },
+          },
           y: {
             beginAtZero: true,
+            grid: { color: 'rgba(15, 23, 61, 0.08)' },
+            ticks: { color: '#475569', font: { size: 11 } },
           },
         },
       },
@@ -138,7 +154,7 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-stone-100 p-1 w-fit">
+      <div className="flex w-fit flex-wrap items-center gap-1.5 rounded-xl border border-indigo-300/20 bg-[#0D1234] p-1">
         {[
           { id: 'overview', label: 'Ringkasan & Grafik' },
           { id: 'journals', label: 'COA & Jurnal Umum' },
@@ -149,10 +165,10 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
             key={tab.id}
             type="button"
             onClick={() => setSubTab(tab.id as any)}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors ${
               subTab === tab.id
-                ? 'bg-white text-stone-900 shadow-sm'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-gradient-to-r from-[#2563EB] to-[#6D28D9] text-white shadow-xs'
+                : 'text-slate-300 hover:bg-white/10 hover:text-white'
             }`}
           >
             {tab.label}
@@ -163,10 +179,10 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
       {feedback && (
         <div
           role="alert"
-          className={`rounded-lg border px-4 py-2.5 text-sm ${
+          className={`rounded-xl border px-4 py-2.5 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-red-200 bg-red-50 text-red-800'
+              ? 'border-emerald-300/40 bg-emerald-950/75 text-emerald-100'
+              : 'border-pink-300/40 bg-pink-950/75 text-pink-100'
           }`}
         >
           {feedback.msg}
@@ -177,49 +193,49 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
         <div className="space-y-6">
           {/* KPI Strip */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-stone-200 bg-white p-5">
-              <p className="text-xs text-stone-500">Total Omzet Penjualan</p>
-              <p className="mt-1 font-mono-num text-xl font-bold text-stone-900">
+            <div className="rounded-2xl border border-pink-100 bg-white p-5 text-slate-900 shadow-sm">
+              <p className="text-xs font-semibold text-slate-600">Total Omzet Penjualan</p>
+              <p className="mt-1 font-mono-num text-xl font-bold text-[#DB2777]">
                 {formatRupiah(sales?.total_omzet ?? 0)}
               </p>
-              <p className="mt-1 text-xs text-stone-500">{sales?.total_pesanan ?? 0} pesanan terkonfirmasi</p>
+              <p className="mt-1 text-xs text-slate-500">{sales?.total_pesanan ?? 0} pesanan terkonfirmasi</p>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-white p-5">
-              <p className="text-xs text-stone-500">Laba Bersih</p>
+            <div className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
+              <p className="text-xs font-semibold text-slate-600">Laba Bersih</p>
               <p
                 className={`mt-1 font-mono-num text-xl font-bold ${
-                  (income?.laba_bersih ?? 0) < 0 ? 'text-red-700' : 'text-[#166534]'
+                  (income?.laba_bersih ?? 0) < 0 ? 'text-[#BE185D]' : 'text-[#059669]'
                 }`}
               >
                 {formatRupiah(income?.laba_bersih ?? 0)}
               </p>
-              <p className="mt-1 text-xs text-stone-500">
+              <p className="mt-1 text-xs text-slate-500">
                 Laba Kotor: {formatRupiah(income?.laba_kotor ?? 0)}
               </p>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-white p-5">
-              <p className="text-xs text-stone-500">Saldo Kas & Bank</p>
-              <p className="mt-1 font-mono-num text-xl font-bold text-stone-900">
+            <div className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
+              <p className="text-xs font-semibold text-slate-600">Saldo Kas & Bank</p>
+              <p className="mt-1 font-mono-num text-xl font-bold text-[#2563EB]">
                 {formatRupiah(balanceSheet?.aset?.kas_bank ?? 0)}
               </p>
-              <p className="mt-1 text-xs text-stone-500">
+              <p className="mt-1 text-xs text-slate-500">
                 Persediaan: {formatRupiah(balanceSheet?.aset?.persediaan ?? 0)}
               </p>
             </div>
-            <div className="rounded-xl border border-stone-200 bg-white p-5">
-              <p className="text-xs text-stone-500">Status Keseimbangan Neraca</p>
-              <p className="mt-1 font-mono-num text-xl font-bold text-emerald-800">
+            <div className="rounded-2xl border border-purple-200 bg-[#F5F3FF] p-5 text-slate-900 shadow-sm">
+              <p className="text-xs font-semibold text-[#4C1D95]">Status Keseimbangan Neraca</p>
+              <p className="mt-1 font-mono-num text-xl font-bold text-[#6D28D9]">
                 {balanceSheet?.is_balanced ? 'Seimbang' : 'Cek Jurnal'}
               </p>
-              <p className="mt-1 text-xs text-stone-500">
+              <p className="mt-1 text-xs text-slate-600">
                 Total Aset: {formatRupiah(balanceSheet?.aset?.total_aset ?? 0)}
               </p>
             </div>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            <div className="rounded-xl border border-stone-200 bg-white p-5 lg:col-span-7">
-              <h2 className="font-display text-base font-bold text-stone-900">
+            <div className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm lg:col-span-7">
+              <h2 className="font-display text-base font-bold text-[#0F173D]">
                 Grafik Penjualan per Produk
               </h2>
               <div className="mt-4 h-64">
@@ -227,25 +243,25 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
               </div>
             </div>
 
-            <div className="rounded-xl border border-stone-200 bg-white p-5 lg:col-span-5">
-              <h2 className="font-display text-base font-bold text-stone-900">
+            <div className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm lg:col-span-5">
+              <h2 className="font-display text-base font-bold text-[#0F173D]">
                 Produk Terlaris
               </h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-stone-200 text-left text-stone-500">
+                    <tr className="border-b border-indigo-100 text-left text-slate-500">
                       <th className="py-2 font-semibold">Produk</th>
                       <th className="py-2 text-right font-semibold">Terjual</th>
                       <th className="py-2 text-right font-semibold">Omzet</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100">
+                  <tbody className="divide-y divide-indigo-50">
                     {(sales?.per_produk || []).map((row: any) => (
                       <tr key={row.nama_produk}>
-                        <td className="py-2 font-medium text-stone-900">{row.nama_produk}</td>
-                        <td className="py-2 text-right font-mono-num">{row.qty}</td>
-                        <td className="py-2 text-right font-mono-num font-semibold">
+                        <td className="py-2 font-medium text-[#0F173D]">{row.nama_produk}</td>
+                        <td className="py-2 text-right font-mono-num text-slate-700">{row.qty}</td>
+                        <td className="py-2 text-right font-mono-num font-semibold text-[#2563EB]">
                           {formatRupiah(row.omzet)}
                         </td>
                       </tr>
@@ -261,27 +277,27 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
       {subTab === 'journals' && (
         <div className="space-y-6">
           {/* Manual Journal Form */}
-          <section className="rounded-xl border border-stone-200 bg-white p-5">
-            <h2 className="font-display text-base font-bold text-stone-900">
+          <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
+            <h2 className="font-display text-base font-bold text-[#0F173D]">
               Buat Jurnal Umum Manual (Double-Entry)
             </h2>
             <form onSubmit={handleManualJournal} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Tanggal</label>
+                <label className="block text-xs font-semibold text-slate-700">Tanggal</label>
                 <input
                   type="date"
                   required
                   value={jTanggal}
                   onChange={(e) => setJTanggal(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Akun Debit</label>
+                <label className="block text-xs font-semibold text-slate-700">Akun Debit</label>
                 <select
                   value={debitCode}
                   onChange={(e) => setDebitCode(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
                 >
                   {coa.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -291,11 +307,11 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Akun Kredit</label>
+                <label className="block text-xs font-semibold text-slate-700">Akun Kredit</label>
                 <select
                   value={creditCode}
                   onChange={(e) => setCreditCode(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
                 >
                   {coa.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -305,31 +321,31 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Nominal (Rp)</label>
+                <label className="block text-xs font-semibold text-slate-700">Nominal (Rp)</label>
                 <input
                   type="number"
                   required
                   min={1}
                   value={jAmount}
                   onChange={(e) => setJAmount(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-mono-num text-xs"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Deskripsi</label>
+                <label className="block text-xs font-semibold text-slate-700">Deskripsi</label>
                 <input
                   type="text"
                   required
                   value={jDesc}
                   onChange={(e) => setJDesc(e.target.value)}
                   placeholder="Biaya listrik, kemasan..."
-                  className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
                 />
               </div>
               <div className="sm:col-span-2 lg:col-span-5 flex justify-end">
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#166534] px-4 py-2 text-xs font-semibold text-white hover:bg-[#14532D] cursor-pointer"
+                  className="rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] cursor-pointer"
                 >
                   Simpan Jurnal Umum
                 </button>
@@ -338,20 +354,20 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
           </section>
 
           {/* Journal Entries List */}
-          <section className="rounded-xl border border-stone-200 bg-white p-5">
-            <h2 className="font-display text-base font-bold text-stone-900">Daftar Jurnal Umum</h2>
+          <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
+            <h2 className="font-display text-base font-bold text-[#0F173D]">Daftar Jurnal Umum</h2>
             <div className="mt-4 space-y-4">
               {journals.map((j) => (
-                <div key={j.id} className="rounded-lg border border-stone-200 p-4">
+                <div key={j.id} className="rounded-xl border border-indigo-100 bg-[#F8FAFF] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div>
-                      <span className="font-mono-num font-bold text-stone-900">{j.entry_number}</span>
-                      <span className="mx-2 text-stone-400">·</span>
-                      <span className="text-stone-600">{formatDate(j.tanggal)}</span>
-                      <span className="mx-2 text-stone-400">·</span>
-                      <span className="font-medium text-stone-800">{j.deskripsi}</span>
+                      <span className="font-mono-num font-bold text-[#0F173D]">{j.entry_number}</span>
+                      <span className="mx-2 text-slate-400">·</span>
+                      <span className="text-slate-600">{formatDate(j.tanggal)}</span>
+                      <span className="mx-2 text-slate-400">·</span>
+                      <span className="font-medium text-slate-800">{j.deskripsi}</span>
                     </div>
-                    <span className="font-mono-num text-[11px] font-semibold text-emerald-800">
+                    <span className="font-mono-num text-[11px] font-semibold text-[#059669]">
                       Seimbang ({formatRupiah(j.total_debit)})
                     </span>
                   </div>
@@ -472,8 +488,8 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
           {/* Neraca Saldo */}
           <section className="rounded-xl border border-stone-200 bg-white p-5 lg:col-span-6">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-stone-900">Neraca Saldo (Trial Balance)</h2>
-              <span className="text-xs font-semibold text-emerald-800">
+              <h2 className="font-display text-base font-bold text-[#0F173D]">Neraca Saldo (Trial Balance)</h2>
+              <span className="text-xs font-semibold text-[#059669]">
                 {trialBalance?.is_balanced ? 'Debit = Kredit (Seimbang)' : 'Tidak Seimbang'}
               </span>
             </div>
@@ -481,19 +497,19 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
             <div className="mt-4 overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-stone-200 text-stone-500">
+                  <tr className="border-b border-indigo-100 text-slate-500">
                     <th className="py-2 font-semibold">Akun</th>
                     <th className="py-2 text-right font-semibold">Saldo Debit</th>
                     <th className="py-2 text-right font-semibold">Saldo Kredit</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-indigo-50">
                   {(trialBalance?.rows || [])
                     .filter((r: any) => r.saldo_akhir_debit > 0 || r.saldo_akhir_credit > 0)
                     .map((r: any) => (
                       <tr key={r.code}>
-                        <td className="py-2 text-stone-800">
-                          <span className="font-mono-num text-stone-500">{r.code}</span> {r.nama_akun}
+                        <td className="py-2 text-slate-800">
+                          <span className="font-mono-num text-slate-500">{r.code}</span> {r.nama_akun}
                         </td>
                         <td className="py-2 text-right font-mono-num">
                           {r.saldo_akhir_debit > 0 ? formatRupiah(r.saldo_akhir_debit) : '-'}
@@ -505,7 +521,7 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
                     ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-stone-300 font-bold text-stone-900">
+                  <tr className="border-t-2 border-indigo-200 font-bold text-[#0F173D]">
                     <td className="py-2.5">Total Neraca Saldo</td>
                     <td className="py-2.5 text-right font-mono-num">
                       {formatRupiah(trialBalance?.grand_debit ?? 0)}
@@ -524,44 +540,44 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
       {subTab === 'statements' && (
         <div className="grid gap-6 md:grid-cols-2">
           {/* 1. Laba Rugi */}
-          <section className="rounded-xl border border-stone-200 bg-white p-5">
-            <h2 className="font-display text-base font-bold text-stone-900">Laporan Laba Rugi</h2>
+          <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
+            <h2 className="font-display text-base font-bold text-[#0F173D]">Laporan Laba Rugi</h2>
             <dl className="mt-4 space-y-2 text-xs">
               <div className="flex justify-between">
-                <dt className="text-stone-600">Penjualan Snack</dt>
+                <dt className="text-slate-600">Penjualan Snack</dt>
                 <dd className="font-mono-num">{formatRupiah(income?.penjualan ?? 0)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-stone-600">Pendapatan Ongkos Kirim</dt>
+                <dt className="text-slate-600">Pendapatan Ongkos Kirim</dt>
                 <dd className="font-mono-num">{formatRupiah(income?.pendapatan_ongkir ?? 0)}</dd>
               </div>
-              <div className="flex justify-between text-red-700">
+              <div className="flex justify-between text-[#BE185D]">
                 <dt>Potongan Penjualan (Kupon)</dt>
                 <dd className="font-mono-num">({formatRupiah(income?.potongan_penjualan ?? 0)})</dd>
               </div>
-              <div className="flex justify-between border-t border-stone-200 pt-2 font-semibold text-stone-900">
+              <div className="flex justify-between border-t border-indigo-100 pt-2 font-semibold text-[#0F173D]">
                 <dt>Pendapatan Bersih</dt>
                 <dd className="font-mono-num">{formatRupiah(income?.pendapatan_bersih ?? 0)}</dd>
               </div>
-              <div className="flex justify-between text-stone-600">
+              <div className="flex justify-between text-slate-600">
                 <dt>Harga Pokok Penjualan (HPP)</dt>
                 <dd className="font-mono-num">({formatRupiah(income?.hpp ?? 0)})</dd>
               </div>
-              <div className="flex justify-between border-t border-stone-200 pt-2 font-semibold text-stone-900">
+              <div className="flex justify-between border-t border-indigo-100 pt-2 font-semibold text-[#0F173D]">
                 <dt>Laba Kotor</dt>
                 <dd className="font-mono-num">{formatRupiah(income?.laba_kotor ?? 0)}</dd>
               </div>
-              <div className="flex justify-between text-stone-600">
+              <div className="flex justify-between text-slate-600">
                 <dt>Beban Operasional & Kemasan</dt>
                 <dd className="font-mono-num">({formatRupiah(income?.beban_operasional ?? 0)})</dd>
               </div>
-              <div className="flex justify-between text-stone-600">
+              <div className="flex justify-between text-slate-600">
                 <dt>Beban Stok Rusak / Kedaluwarsa</dt>
                 <dd className="font-mono-num">({formatRupiah(income?.beban_stok_rusak ?? 0)})</dd>
               </div>
               <div
-                className={`flex justify-between border-t-2 border-stone-300 pt-2.5 text-sm font-bold ${
-                  (income?.laba_bersih ?? 0) < 0 ? 'text-red-700' : 'text-[#166534]'
+                className={`flex justify-between border-t-2 border-indigo-200 pt-2.5 text-sm font-bold ${
+                  (income?.laba_bersih ?? 0) < 0 ? 'text-[#BE185D]' : 'text-[#059669]'
                 }`}
               >
                 <dt>Laba Bersih</dt>
@@ -571,28 +587,28 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
           </section>
 
           {/* 2. Perubahan Modal */}
-          <section className="rounded-xl border border-stone-200 bg-white p-5">
-            <h2 className="font-display text-base font-bold text-stone-900">Laporan Perubahan Modal</h2>
+          <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
+            <h2 className="font-display text-base font-bold text-[#0F173D]">Laporan Perubahan Modal</h2>
             <dl className="mt-4 space-y-2 text-xs">
               <div className="flex justify-between">
-                <dt className="text-stone-600">Modal Pemilik Disetor</dt>
+                <dt className="text-slate-600">Modal Pemilik Disetor</dt>
                 <dd className="font-mono-num">{formatRupiah(equity?.modal_disetor ?? 0)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-stone-600">Ditambah: Laba Bersih Periode Berjalan</dt>
+                <dt className="text-slate-600">Ditambah: Laba Bersih Periode Berjalan</dt>
                 <dd
                   className={`font-mono-num ${
-                    (equity?.laba_bersih ?? 0) < 0 ? 'text-red-700' : 'text-emerald-800'
+                    (equity?.laba_bersih ?? 0) < 0 ? 'text-[#BE185D]' : 'text-[#059669]'
                   }`}
                 >
                   {formatRupiah(equity?.laba_bersih ?? 0)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-stone-600">Dikurangi: Prive Pemilik</dt>
+                <dt className="text-slate-600">Dikurangi: Prive Pemilik</dt>
                 <dd className="font-mono-num">({formatRupiah(equity?.prive ?? 0)})</dd>
               </div>
-              <div className="flex justify-between border-t-2 border-stone-300 pt-2.5 text-sm font-bold text-stone-900">
+              <div className="flex justify-between border-t-2 border-indigo-200 pt-2.5 text-sm font-bold text-[#6D28D9]">
                 <dt>Modal Akhir Pemilik</dt>
                 <dd className="font-mono-num">{formatRupiah(equity?.modal_akhir ?? 0)}</dd>
               </div>
@@ -600,10 +616,10 @@ export const AccountingReportsPanel: React.FC<AccountingReportsPanelProps> = ({ 
           </section>
 
           {/* 3. Neraca */}
-          <section className="rounded-xl border border-stone-200 bg-white p-5">
+          <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-stone-900">Neraca (Balance Sheet)</h2>
-              <span className="text-xs font-semibold text-emerald-800">
+              <h2 className="font-display text-base font-bold text-[#0F173D]">Neraca (Balance Sheet)</h2>
+              <span className="text-xs font-semibold text-[#059669]">
                 {balanceSheet?.is_balanced ? 'Seimbang' : 'Tidak Seimbang'}
               </span>
             </div>

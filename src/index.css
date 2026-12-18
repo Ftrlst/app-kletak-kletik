@@ -5,12 +5,25 @@
     --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --galaxy-navy: #0b102b;
+    --galaxy-indigo: #171c44;
+    --galaxy-blue: #2563eb;
+    --galaxy-purple: #6d28d9;
+    --galaxy-pink: #ec4899;
+    --galaxy-green: #10b981;
+    --galaxy-white: #ffffff;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF9F6;
-    color: #1C1917;
+    background-color: var(--galaxy-navy);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.16) 0%, transparent 38%),
+      radial-gradient(circle at 50% 62%, rgba(109, 40, 217, 0.18) 0%, transparent 48%),
+      radial-gradient(circle at 18% 88%, rgba(16, 185, 129, 0.12) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: #f8fafc;
   }
 
   h1, h2, h3, .font-display {
@@ -33,5 +46,7 @@
   }
   body {
     background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
   }
 }

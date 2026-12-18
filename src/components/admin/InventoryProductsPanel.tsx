@@ -141,12 +141,12 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
     <div className="space-y-6">
       {/* Low Stock Warning */}
       {lowStock.length > 0 && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <div className="flex items-center gap-2 text-sm font-bold text-amber-900">
-            <AlertTriangle className="h-4 w-4 text-amber-700" />
+        <div className="rounded-2xl border border-pink-300/35 bg-[#3B175E]/85 p-4 text-pink-50">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#F9A8D4]">
+            <AlertTriangle className="h-4 w-4 text-[#F472B6]" />
             <span>Peringatan Stok Minimum ({lowStock.length} produk perlu restock)</span>
           </div>
-          <p className="mt-1 text-xs text-amber-800">
+          <p className="mt-1 text-xs text-pink-100">
             {lowStock.map((p) => `${p.nama_produk} (sisa ${p.stok}/${p.stok_minimum})`).join(' · ')}
           </p>
         </div>
@@ -155,10 +155,10 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
       {feedback && (
         <div
           role="alert"
-          className={`rounded-lg border px-4 py-2.5 text-sm ${
+          className={`rounded-xl border px-4 py-2.5 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-red-200 bg-red-50 text-red-800'
+              ? 'border-emerald-300/40 bg-emerald-950/75 text-emerald-100'
+              : 'border-pink-300/40 bg-pink-950/75 text-pink-100'
           }`}
         >
           {feedback.msg}
@@ -167,24 +167,24 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
 
       {/* Stock Movement Form (Admin & Staff Gudang) */}
       {canEditStock && (
-        <section className="rounded-xl border border-stone-200 bg-white p-5">
+        <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
           <div className="flex items-center gap-2">
-            <PackagePlus className="h-4 w-4 text-[#166534]" />
-            <h2 className="font-display text-base font-bold text-stone-900">
+            <PackagePlus className="h-4 w-4 text-[#2563EB]" />
+            <h2 className="font-display text-base font-bold text-[#0F173D]">
               Catat Stok Masuk / Keluar / Opname
             </h2>
           </div>
 
           <form onSubmit={handleRecordMovement} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="lg:col-span-2">
-              <label htmlFor="move-product" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="move-product" className="block text-xs font-semibold text-slate-700">
                 Produk
               </label>
               <select
                 id="move-product"
                 value={moveProductId}
                 onChange={(e) => setMoveProductId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-[#166534] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
               >
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -195,14 +195,14 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
             </div>
 
             <div>
-              <label htmlFor="move-type" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="move-type" className="block text-xs font-semibold text-slate-700">
                 Jenis Pergerakan
               </label>
               <select
                 id="move-type"
                 value={moveType}
                 onChange={(e) => setMoveType(e.target.value as StockMovementType)}
-                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-[#166534] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
               >
                 <option value="MASUK">Stok Masuk (Restock)</option>
                 <option value="OPNAME">Stok Opname (Fisik)</option>
@@ -212,7 +212,7 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
             </div>
 
             <div>
-              <label htmlFor="move-qty" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="move-qty" className="block text-xs font-semibold text-slate-700">
                 {moveType === 'OPNAME' ? 'Stok Fisik Aktual' : 'Jumlah Unit'}
               </label>
               <input
@@ -222,12 +222,12 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
                 min={moveType === 'OPNAME' ? 0 : 1}
                 value={moveQty}
                 onChange={(e) => setMoveQty(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-mono-num text-xs focus:border-[#166534] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="move-note" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="move-note" className="block text-xs font-semibold text-slate-700">
                 Keterangan
               </label>
               <input
@@ -237,7 +237,7 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
                 value={moveNote}
                 onChange={(e) => setMoveNote(e.target.value)}
                 placeholder="Batch produksi / opname"
-                className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs focus:border-[#166534] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
               />
             </div>
 
@@ -245,7 +245,7 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-lg bg-[#166534] px-4 py-2 text-xs font-semibold text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
+                className="rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60 cursor-pointer"
               >
                 {busy ? 'Menyimpan...' : 'Simpan Pergerakan Stok'}
               </button>
@@ -255,14 +255,14 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
       )}
 
       {/* Product Catalog Table */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
+      <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-base font-bold text-stone-900">Daftar Produk & Stok</h2>
+          <h2 className="font-display text-base font-bold text-[#0F173D]">Daftar Produk & Stok</h2>
           {isAdmin && (
             <button
               type="button"
               onClick={() => setShowAddProduct((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#166534] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#14532D] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] cursor-pointer whitespace-nowrap"
             >
               <Plus className="h-3.5 w-3.5" />
               {showAddProduct ? 'Tutup Form' : 'Tambah Produk Baru'}
@@ -273,24 +273,24 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
         {isAdmin && showAddProduct && (
           <form
             onSubmit={handleCreateProduct}
-            className="mt-4 grid gap-3 rounded-lg border border-stone-200 bg-stone-50 p-4 sm:grid-cols-3"
+            className="mt-4 grid gap-3 rounded-xl border border-indigo-100 bg-[#F4F6FF] p-4 sm:grid-cols-3"
           >
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Nama Produk</label>
+              <label className="block text-xs font-semibold text-slate-700">Nama Produk</label>
               <input
                 type="text"
                 required
                 value={prodNama}
                 onChange={(e) => setProdNama(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Kategori</label>
+              <label className="block text-xs font-semibold text-slate-700">Kategori</label>
               <select
                 value={prodKategori}
                 onChange={(e) => setProdKategori(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
               >
                 <option value="Keripik">Keripik</option>
                 <option value="Peyek">Peyek</option>
@@ -300,77 +300,77 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Berat (gram)</label>
+              <label className="block text-xs font-semibold text-slate-700">Berat (gram)</label>
               <input
                 type="number"
                 required
                 min={10}
                 value={prodBerat}
                 onChange={(e) => setProdBerat(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 font-mono-num text-xs"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Harga Jual (Rp)</label>
+              <label className="block text-xs font-semibold text-slate-700">Harga Jual (Rp)</label>
               <input
                 type="number"
                 required
                 min={1000}
                 value={prodHarga}
                 onChange={(e) => setProdHarga(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 font-mono-num text-xs"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">HPP / Modal (Rp)</label>
+              <label className="block text-xs font-semibold text-slate-700">HPP / Modal (Rp)</label>
               <input
                 type="number"
                 required
                 min={500}
                 value={prodHpp}
                 onChange={(e) => setProdHpp(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 font-mono-num text-xs"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Stok Awal</label>
+                <label className="block text-xs font-semibold text-slate-700">Stok Awal</label>
                 <input
                   type="number"
                   required
                   min={0}
                   value={prodStok}
                   onChange={(e) => setProdStok(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 font-mono-num text-xs"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Stok Min.</label>
+                <label className="block text-xs font-semibold text-slate-700">Stok Min.</label>
                 <input
                   type="number"
                   required
                   min={0}
                   value={prodMin}
                   onChange={(e) => setProdMin(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 font-mono-num text-xs"
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900"
                 />
               </div>
             </div>
             <div className="sm:col-span-3">
-              <label className="block text-xs font-semibold text-stone-700">Deskripsi Singkat</label>
+              <label className="block text-xs font-semibold text-slate-700">Deskripsi Singkat</label>
               <input
                 type="text"
                 required
                 value={prodDesc}
                 onChange={(e) => setProdDesc(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
               />
             </div>
             <div className="sm:col-span-3 flex justify-end">
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-lg bg-[#166534] px-4 py-2 text-xs font-semibold text-white hover:bg-[#14532D] cursor-pointer"
+                className="rounded-lg bg-[#059669] px-4 py-2 text-xs font-semibold text-white hover:bg-[#047857] cursor-pointer"
               >
                 Simpan Produk
               </button>
@@ -381,7 +381,7 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-200 text-stone-500">
+              <tr className="border-b border-indigo-100 text-slate-500">
                 <th className="py-2.5 font-semibold">Produk</th>
                 <th className="py-2.5 font-semibold">Kategori</th>
                 <th className="py-2.5 text-right font-semibold">Harga Jual</th>
@@ -391,24 +391,24 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
                 {isAdmin && <th className="py-2.5 text-right font-semibold">Aksi</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-indigo-50">
               {products.map((p) => (
                 <tr key={p.id}>
-                  <td className="py-2.5 font-semibold text-stone-900">{p.nama_produk}</td>
-                  <td className="py-2.5 text-stone-600">{p.kategori}</td>
-                  <td className="py-2.5 text-right font-mono-num">{formatRupiah(p.harga)}</td>
-                  <td className="py-2.5 text-right font-mono-num text-stone-500">{formatRupiah(p.hpp)}</td>
-                  <td className="py-2.5 text-right font-mono-num font-semibold">
+                  <td className="py-2.5 font-semibold text-[#0F173D]">{p.nama_produk}</td>
+                  <td className="py-2.5 text-slate-600">{p.kategori}</td>
+                  <td className="py-2.5 text-right font-mono-num text-slate-900">{formatRupiah(p.harga)}</td>
+                  <td className="py-2.5 text-right font-mono-num text-slate-500">{formatRupiah(p.hpp)}</td>
+                  <td className="py-2.5 text-right font-mono-num font-semibold text-slate-900">
                     {p.stok} / {p.stok_minimum}
                   </td>
                   <td className="py-2.5">
                     <span
                       className={`font-semibold ${
                         p.stock_status === 'HABIS'
-                          ? 'text-red-700'
+                          ? 'text-[#BE185D]'
                           : p.stock_status === 'STOK_MINIMUM'
-                            ? 'text-amber-700'
-                            : 'text-emerald-800'
+                            ? 'text-[#7C3AED]'
+                            : 'text-[#059669]'
                       }`}
                     >
                       {STOCK_STATUS_LABELS[p.stock_status]}
@@ -419,7 +419,7 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => handleToggleProduct(p)}
-                        className="rounded border border-stone-300 px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:bg-stone-100 cursor-pointer"
+                        className="rounded-lg border border-indigo-200 px-2.5 py-1 text-[11px] font-semibold text-[#1E3A8A] hover:bg-indigo-50 cursor-pointer"
                       >
                         {p.is_active ? 'Nonaktifkan' : 'Aktifkan'}
                       </button>
@@ -433,14 +433,14 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
       </section>
 
       {/* Kartu Stok / Stock Movement History */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
-        <h2 className="font-display text-base font-bold text-stone-900">
+      <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
+        <h2 className="font-display text-base font-bold text-[#0F173D]">
           Kartu Stok (Riwayat Pergerakan Stok)
         </h2>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[700px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-200 text-stone-500">
+              <tr className="border-b border-indigo-100 text-slate-500">
                 <th className="py-2.5 font-semibold">Waktu</th>
                 <th className="py-2.5 font-semibold">Produk</th>
                 <th className="py-2.5 font-semibold">Tipe</th>
@@ -449,18 +449,18 @@ export const InventoryProductsPanel: React.FC<InventoryProductsPanelProps> = ({
                 <th className="py-2.5 font-semibold">Keterangan & Pelaku</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-indigo-50">
               {movements.map((m) => (
                 <tr key={m.id}>
-                  <td className="py-2.5 font-mono-num text-stone-500">{formatDateTime(m.created_at)}</td>
-                  <td className="py-2.5 font-semibold text-stone-900">{m.product_name}</td>
-                  <td className="py-2.5 text-stone-700">{MOVEMENT_TYPE_LABELS[m.tipe]}</td>
-                  <td className="py-2.5 text-right font-mono-num font-semibold">{m.quantity}</td>
-                  <td className="py-2.5 text-right font-mono-num">
-                    {m.stok_sebelum} → <strong>{m.stok_sesudah}</strong>
+                  <td className="py-2.5 font-mono-num text-slate-500">{formatDateTime(m.created_at)}</td>
+                  <td className="py-2.5 font-semibold text-[#0F173D]">{m.product_name}</td>
+                  <td className="py-2.5 text-slate-700">{MOVEMENT_TYPE_LABELS[m.tipe]}</td>
+                  <td className="py-2.5 text-right font-mono-num font-semibold text-slate-900">{m.quantity}</td>
+                  <td className="py-2.5 text-right font-mono-num text-slate-700">
+                    {m.stok_sebelum} → <strong className="text-[#2563EB]">{m.stok_sesudah}</strong>
                   </td>
-                  <td className="py-2.5 text-stone-600">
-                    {m.keterangan} <span className="text-stone-400">({m.created_by})</span>
+                  <td className="py-2.5 text-slate-600">
+                    {m.keterangan} <span className="text-slate-400">({m.created_by})</span>
                   </td>
                 </tr>
               ))}

@@ -38,26 +38,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-3xl border border-indigo-300/25 bg-gradient-to-r from-[#0F1742] via-[#2B2570] to-[#5B2186] p-5 text-white shadow-xl sm:p-6">
         <div>
-          <p className="text-xs font-semibold text-[#166534]">
+          <p className="text-xs font-bold text-[#F9A8D4]">
             Workspace Pengelola UMKM · Peran: {user.role}
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-stone-900">
+          <h1 className="mt-1 font-display text-2xl font-bold text-white">
             Operasional, Stok & Akuntansi
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 rounded-lg bg-stone-100 p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-indigo-300/20 bg-[#0B102B]/65 p-1">
           {canSeeOrdersOrStock && (
             <>
               <button
                 type="button"
                 onClick={() => setTab('orders')}
-                className={`rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                   tab === 'orders'
-                    ? 'bg-white text-stone-900 shadow-sm'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-white text-[#1E1B4B] shadow-xs'
+                    : 'text-indigo-100 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 Pesanan & Verifikasi
@@ -65,10 +65,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setTab('inventory')}
-                className={`rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                   tab === 'inventory'
-                    ? 'bg-white text-stone-900 shadow-sm'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-white text-[#1E1B4B] shadow-xs'
+                    : 'text-indigo-100 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 Produk & Stok
@@ -81,10 +81,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setTab('accounting')}
-                className={`rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                   tab === 'accounting'
-                    ? 'bg-white text-stone-900 shadow-sm'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-white text-[#1E1B4B] shadow-xs'
+                    : 'text-indigo-100 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 Akuntansi & Laporan
@@ -92,10 +92,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setTab('audit')}
-                className={`rounded-md px-3.5 py-2 text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                   tab === 'audit'
-                    ? 'bg-white text-stone-900 shadow-sm'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-white text-[#1E1B4B] shadow-xs'
+                    : 'text-indigo-100 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 Audit & Pengaturan
@@ -105,7 +105,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 rounded-3xl border border-indigo-400/20 bg-[#171E4B]/90 p-4 shadow-xl sm:p-6">
         {tab === 'orders' && (
           <OrdersVerificationPanel user={user} orders={orders} onRefresh={handleRefresh} />
         )}

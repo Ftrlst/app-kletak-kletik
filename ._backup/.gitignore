@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+data/
+.playwright-cli/
+.aistudio/
+public/assets/aistudio/
+.DS_Store
+*.log
+.env*
+!.env.example

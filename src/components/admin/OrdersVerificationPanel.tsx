@@ -137,16 +137,16 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 overflow-x-auto rounded-lg bg-stone-100 p-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto rounded-xl border border-indigo-300/20 bg-[#0D1234] p-1">
           {['ALL', 'PENDING', 'DIKONFIRMASI', 'DISIAPKAN', 'DIKEMAS', 'SELESAI'].map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 statusFilter === st
-                  ? 'bg-white text-stone-900 shadow-sm'
-                  : 'text-stone-600 hover:text-stone-900'
+                  ? 'bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white shadow-xs'
+                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
               }`}
             >
               {st === 'ALL' ? 'Semua Pesanan' : ORDER_STATUS_LABELS[st as OrderStatus]}
@@ -157,15 +157,15 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
         <button
           type="button"
           onClick={handleRunDailyTrigger}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-[#0F173D] shadow-xs hover:bg-sky-50 cursor-pointer whitespace-nowrap shrink-0"
         >
-          <Clock className="h-3.5 w-3.5 text-[#166534]" />
+          <Clock className="h-3.5 w-3.5 text-[#6D28D9]" />
           Jalankan Trigger Harian
         </button>
       </div>
 
       {triggerResult && (
-        <div className="rounded-lg border border-stone-200 bg-stone-50 px-4 py-2.5 text-xs text-stone-800">
+        <div className="rounded-xl border border-emerald-300/40 bg-emerald-950/75 px-4 py-2.5 text-xs text-emerald-100">
           {triggerResult}
         </div>
       )}
@@ -173,10 +173,10 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
       {feedback && (
         <div
           role="alert"
-          className={`rounded-lg border px-4 py-2.5 text-sm ${
+          className={`rounded-xl border px-4 py-2.5 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-red-200 bg-red-50 text-red-800'
+              ? 'border-emerald-300/40 bg-emerald-950/75 text-emerald-100'
+              : 'border-pink-300/40 bg-pink-950/75 text-pink-100'
           }`}
         >
           {feedback.msg}
@@ -184,14 +184,14 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
       )}
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-stone-200 bg-white p-10 text-center text-sm text-stone-500">
+        <div className="rounded-2xl border border-indigo-100 bg-white p-10 text-center text-sm text-slate-600 shadow-sm">
           Tidak ada pesanan pada filter status ini.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-indigo-100 bg-white text-slate-900 shadow-sm">
           <table className="w-full min-w-[820px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-200 bg-stone-50 text-stone-500">
+              <tr className="border-b border-indigo-100 bg-[#F4F6FF] text-slate-700">
                 <th className="px-4 py-3 font-semibold">Nomor & Pelanggan</th>
                 <th className="px-4 py-3 font-semibold">Tanggal & Pengambilan</th>
                 <th className="px-4 py-3 text-right font-semibold">Total</th>
@@ -200,7 +200,7 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
                 <th className="px-4 py-3 text-right font-semibold">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-indigo-50">
               {filtered.map((order) => {
                 const nextStatuses = getNextStatuses(order);
                 const pay = order.payment;
@@ -212,34 +212,34 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
                   pay.status === 'MENUNGGU_VERIFIKASI';
 
                 return (
-                  <tr key={order.id} className="hover:bg-stone-50/70">
+                  <tr key={order.id} className="hover:bg-indigo-50/40">
                     <td className="px-4 py-3">
-                      <p className="font-mono-num font-bold text-stone-900">{order.order_number}</p>
-                      <p className="text-stone-600">{order.customer_name}</p>
-                      <p className="mt-0.5 text-[11px] text-stone-400">
+                      <p className="font-mono-num font-bold text-[#0F173D]">{order.order_number}</p>
+                      <p className="text-slate-700">{order.customer_name}</p>
+                      <p className="mt-0.5 text-[11px] text-slate-500">
                         {order.items.map((i) => `${i.nama_produk} (${i.quantity})`).join(', ')}
                       </p>
                     </td>
-                    <td className="px-4 py-3 text-stone-700">
+                    <td className="px-4 py-3 text-slate-700">
                       <p>{formatDate(order.tanggal_pesanan)}</p>
-                      <p className="text-[11px] text-stone-500">
+                      <p className="text-[11px] text-slate-500">
                         {order.pengambilan === 'DIANTAR' ? order.alamat_kirim : order.lokasi_toko}
                       </p>
                     </td>
-                    <td className="px-4 py-3 text-right font-mono-num font-semibold text-stone-900">
+                    <td className="px-4 py-3 text-right font-mono-num font-semibold text-[#0F173D]">
                       {formatRupiah(order.total)}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-stone-800">
+                      <p className="font-medium text-slate-800">
                         {pay ? PAYMENT_METHOD_LABELS[pay.metode] : '-'}
                       </p>
                       <p
                         className={`font-semibold ${
                           pay?.status === 'PAID'
-                            ? 'text-emerald-800'
+                            ? 'text-[#059669]'
                             : pay?.status === 'DITOLAK'
-                              ? 'text-red-700'
-                              : 'text-amber-800'
+                              ? 'text-[#BE185D]'
+                              : 'text-[#6D28D9]'
                         }`}
                       >
                         {pay ? PAYMENT_STATUS_LABELS[pay.status] : '-'}
@@ -249,13 +249,13 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
                           href={pay.bukti_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[11px] font-semibold text-[#166534] underline"
+                          className="text-[11px] font-semibold text-[#2563EB] underline hover:text-[#1D4ED8]"
                         >
                           Lihat Bukti
                         </a>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-stone-900">
+                    <td className="px-4 py-3 font-semibold text-[#1E3A8A]">
                       {ORDER_STATUS_LABELS[order.status]}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -266,7 +266,7 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
                               type="button"
                               disabled={busyId === order.id}
                               onClick={() => handleVerifyPayment(order.id)}
-                              className="inline-flex items-center gap-1 rounded bg-[#166534] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#14532D] cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#059669] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#047857] cursor-pointer whitespace-nowrap"
                             >
                               <CheckCircle2 className="h-3.5 w-3.5" />
                               Verifikasi
@@ -275,7 +275,7 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
                               type="button"
                               disabled={busyId === order.id}
                               onClick={() => setRejectOrderId(order.id)}
-                              className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-semibold text-red-700 hover:bg-red-100 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-pink-200 bg-pink-50 px-2.5 py-1.5 text-[11px] font-semibold text-[#BE185D] hover:bg-pink-100 cursor-pointer whitespace-nowrap"
                             >
                               <XCircle className="h-3.5 w-3.5" />
                               Tolak
@@ -290,7 +290,7 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
                               type="button"
                               disabled={busyId === order.id}
                               onClick={() => handleStatusUpdate(order.id, ns)}
-                              className="rounded border border-stone-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-stone-800 hover:bg-stone-100 cursor-pointer"
+                              className="rounded-lg border border-indigo-200 bg-indigo-50/70 px-2.5 py-1.5 text-[11px] font-semibold text-[#1E3A8A] hover:bg-indigo-100 cursor-pointer whitespace-nowrap"
                             >
                               {ORDER_STATUS_LABELS[ns]}
                             </button>
@@ -306,13 +306,13 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
       )}
 
       {rejectOrderId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060919]/75 p-4 backdrop-blur-xs">
           <form
             onSubmit={handleRejectPayment}
-            className="w-full max-w-sm rounded-xl border border-stone-200 bg-white p-5 shadow-xl"
+            className="w-full max-w-sm rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-2xl"
           >
-            <h3 className="font-display text-base font-bold text-stone-900">Tolak Bukti Pembayaran</h3>
-            <p className="mt-1 text-xs text-stone-600">
+            <h3 className="font-display text-base font-bold text-[#0F173D]">Tolak Bukti Pembayaran</h3>
+            <p className="mt-1 text-xs text-slate-600">
               Tuliskan alasan agar pelanggan dapat mengunggah ulang bukti bayar yang benar.
             </p>
             <textarea
@@ -321,19 +321,19 @@ export const OrdersVerificationPanel: React.FC<OrdersVerificationPanelProps> = (
               value={rejectReason}
               onChange={(e) => setRejectReason(e.target.value)}
               placeholder="Contoh: Nominal transfer belum sesuai atau foto buram."
-              className="mt-3 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-[#166534] focus:outline-none"
+              className="mt-3 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setRejectOrderId(null)}
-                className="rounded-lg border border-stone-300 px-3.5 py-2 text-xs font-semibold text-stone-700 cursor-pointer"
+                className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-red-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-red-800 cursor-pointer"
+                className="rounded-lg bg-[#BE185D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
               >
                 Kirim Penolakan
               </button>

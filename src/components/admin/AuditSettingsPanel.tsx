@@ -72,10 +72,10 @@ export const AuditSettingsPanel: React.FC<AuditSettingsPanelProps> = ({
       {feedback && (
         <div
           role="alert"
-          className={`rounded-lg border px-4 py-2.5 text-sm ${
+          className={`rounded-xl border px-4 py-2.5 text-sm ${
             feedback.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-red-200 bg-red-50 text-red-800'
+              ? 'border-emerald-300/40 bg-emerald-950/75 text-emerald-100'
+              : 'border-pink-300/40 bg-pink-950/75 text-pink-100'
           }`}
         >
           {feedback.msg}
@@ -83,96 +83,96 @@ export const AuditSettingsPanel: React.FC<AuditSettingsPanelProps> = ({
       )}
 
       {/* Store Settings Form */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
-        <h2 className="font-display text-base font-bold text-stone-900">Pengaturan Toko (Settings)</h2>
+      <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
+        <h2 className="font-display text-base font-bold text-[#2563EB]">Pengaturan Toko (Settings)</h2>
         <form onSubmit={handleSaveSettings} className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Nama Usaha</label>
+            <label className="block text-xs font-semibold text-slate-700">Nama Usaha</label>
             <input
               type="text"
               required
               value={namaToko}
               onChange={(e) => setNamaToko(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Jam Operasional</label>
+            <label className="block text-xs font-semibold text-slate-700">Jam Operasional</label>
             <input
               type="text"
               required
               value={jamBuka}
               onChange={(e) => setJamBuka(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Minimum Order (Rp)</label>
+            <label className="block text-xs font-semibold text-slate-700">Minimum Order (Rp)</label>
             <input
               type="number"
               required
               min={0}
               value={minOrder}
               onChange={(e) => setMinOrder(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-mono-num text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Tarif Ongkir (Rp)</label>
+            <label className="block text-xs font-semibold text-slate-700">Tarif Ongkir (Rp)</label>
             <input
               type="number"
               required
               min={0}
               value={ongkir}
               onChange={(e) => setOngkir(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-mono-num text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Rekening Bank</label>
+            <label className="block text-xs font-semibold text-slate-700">Rekening Bank</label>
             <input
               type="text"
               required
               value={rekening}
               onChange={(e) => setRekening(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Info QRIS</label>
+            <label className="block text-xs font-semibold text-slate-700">Info QRIS</label>
             <input
               type="text"
               required
               value={qris}
               onChange={(e) => setQris(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Info E-Wallet</label>
+            <label className="block text-xs font-semibold text-slate-700">Info E-Wallet</label>
             <input
               type="text"
               required
               value={ewallet}
               onChange={(e) => setEwallet(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Nomor WhatsApp (628...)</label>
+            <label className="block text-xs font-semibold text-slate-700">Nomor WhatsApp (628...)</label>
             <input
               type="text"
               required
               value={wa}
               onChange={(e) => setWa(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-mono-num text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono-num text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2 flex justify-end">
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[#166534] px-4 py-2 text-xs font-semibold text-white hover:bg-[#14532D] disabled:opacity-60 cursor-pointer"
+              className="rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60 cursor-pointer"
             >
               {saving ? 'Menyimpan...' : 'Simpan Pengaturan'}
             </button>
@@ -181,14 +181,14 @@ export const AuditSettingsPanel: React.FC<AuditSettingsPanelProps> = ({
       </section>
 
       {/* Audit Log */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5">
+      <section className="rounded-2xl border border-indigo-100 bg-white p-5 text-slate-900 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-base font-bold text-stone-900">Audit Log Sistem</h2>
+          <h2 className="font-display text-base font-bold text-[#6D28D9]">Audit Log Sistem</h2>
           <select
             value={entityFilter}
             onChange={(e) => setEntityFilter(e.target.value)}
             aria-label="Filter entitas Audit Log"
-            className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900"
           >
             <option value="ALL">Semua Entitas</option>
             <option value="Order">Order</option>
@@ -203,7 +203,7 @@ export const AuditSettingsPanel: React.FC<AuditSettingsPanelProps> = ({
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[700px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-200 text-stone-500">
+              <tr className="border-b border-indigo-100 text-slate-500">
                 <th className="py-2 font-semibold">Waktu</th>
                 <th className="py-2 font-semibold">Aktor</th>
                 <th className="py-2 font-semibold">Aksi & Entitas</th>
@@ -211,16 +211,16 @@ export const AuditSettingsPanel: React.FC<AuditSettingsPanelProps> = ({
                 <th className="py-2 font-semibold">Nilai Baru</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-indigo-50">
               {logs.map((log) => (
                 <tr key={log.id}>
-                  <td className="py-2 font-mono-num text-stone-500">{formatDateTime(log.created_at)}</td>
-                  <td className="py-2 font-medium text-stone-900">{log.user_name}</td>
-                  <td className="py-2 text-stone-700">
-                    <span className="font-semibold">{log.action}</span> ({log.entity})
+                  <td className="py-2 font-mono-num text-slate-500">{formatDateTime(log.created_at)}</td>
+                  <td className="py-2 font-medium text-[#0F173D]">{log.user_name}</td>
+                  <td className="py-2 text-slate-700">
+                    <span className="font-semibold text-[#1E3A8A]">{log.action}</span> ({log.entity})
                   </td>
-                  <td className="py-2 text-stone-500">{log.old_value}</td>
-                  <td className="py-2 text-stone-800">{log.new_value}</td>
+                  <td className="py-2 text-slate-500">{log.old_value}</td>
+                  <td className="py-2 text-slate-800">{log.new_value}</td>
                 </tr>
               ))}
             </tbody>

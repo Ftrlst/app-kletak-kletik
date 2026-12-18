@@ -183,7 +183,7 @@ export default function App() {
     user && (user.role === 'ADMIN' || user.role === 'STAFF_GUDANG' || user.role === 'OWNER');
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-stone-900">
+    <div className="flex min-h-screen flex-col text-slate-100">
       <Navbar
         activeTab={activeTab}
         onNavigate={setActiveTab}
@@ -197,7 +197,7 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-4 right-4 z-50 rounded-lg bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg no-print"
+          className="fixed bottom-4 right-4 z-50 rounded-xl border border-emerald-400/35 bg-[#0F173D]/95 px-4 py-2.5 text-xs font-semibold text-white shadow-xl backdrop-blur-sm no-print"
         >
           {toast}
         </div>
@@ -250,37 +250,37 @@ export default function App() {
         )}
       </div>
 
-      <footer className="mt-12 border-t border-stone-200 bg-white py-6 text-xs text-stone-500 no-print">
+      <footer className="mt-12 border-t border-indigo-400/20 bg-[#080C24]/95 py-7 text-xs text-slate-300 no-print">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
-          <p className="font-medium text-stone-700">
-            © 2026 {settings?.nama_toko || 'Kletak-Kletik Snack'}. Camilan Tradisional UMKM.
+          <p className="font-medium text-white">
+            © 2026 <span className="text-[#34D399]">{settings?.nama_toko || 'Kletak-Kletik Snack'}</span>. Camilan Tradisional UMKM.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
               onClick={() => setActiveTab('katalog')}
-              className="hover:text-stone-900 cursor-pointer"
+              className="text-slate-300 hover:text-[#60A5FA] transition-colors cursor-pointer"
             >
               Katalog
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('info')}
-              className="hover:text-stone-900 cursor-pointer"
+              className="text-slate-300 hover:text-[#34D399] transition-colors cursor-pointer"
             >
               Info Toko
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('chat')}
-              className="hover:text-stone-900 cursor-pointer"
+              className="text-slate-300 hover:text-[#F472B6] transition-colors cursor-pointer"
             >
               Hubungi Penjual
             </button>
             <button
               type="button"
               onClick={() => openAuthModal('pengelola')}
-              className="hover:text-stone-900 cursor-pointer"
+              className="font-semibold text-[#F472B6] hover:text-pink-300 transition-colors cursor-pointer"
             >
               Portal Pengelola
             </button>
